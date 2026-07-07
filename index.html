@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dry Fruits Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #fffaf3;
+      color: #2a1c10;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 22px;
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .navbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: #2a1c10;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #b66a22;
+    }
+
+    .menu {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .menu a {
+      color: #4a3322;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .icons button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #efd8be;
+      background: #fffaf3;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .hero {
+      margin: 45px 0;
+      padding: 75px;
+      border-radius: 36px;
+      background:
+        linear-gradient(rgba(42,28,16,0.62), rgba(42,28,16,0.62)),
+        url("https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=1400&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .hero span {
+      color: #ffd7a3;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.05;
+      max-width: 760px;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #fff3e5;
+      font-size: 19px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #b66a22;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 70px 0 40px;
+    }
+
+    .section-title span {
+      color: #b66a22;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 44px;
+      margin-top: 10px;
+    }
+
+    .category-grid,
+    .product-grid {
+      display: grid;
+      gap: 25px;
+    }
+
+    .category-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 75px;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .category-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      color: #76583e;
+      font-size: 14px;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 75px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #2a1c10;
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #76583e;
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 900;
+      color: #b66a22;
+    }
+
+    .cart-btn {
+      border: none;
+      background: #2a1c10;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 22px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .about {
+      background: #2a1c10;
+      color: #fff;
+      border-radius: 34px;
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: center;
+      margin-bottom: 75px;
+    }
+
+    .about img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 28px;
+    }
+
+    .about h2 {
+      font-size: 46px;
+      margin-bottom: 18px;
+    }
+
+    .about p {
+      color: #f5ddc5;
+      line-height: 1.8;
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      margin-bottom: 12px;
+      color: #fff7ee;
+      font-weight: 700;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: #ffbd73;
+      margin-right: 10px;
+      font-weight: 900;
+    }
+
+    .offer {
+      background: #b66a22;
+      color: #fff;
+      border-radius: 34px;
+      padding: 58px;
+      margin-bottom: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .offer h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .offer p {
+      color: #fff2df;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .offer .btn {
+      background: #fff;
+      color: #2a1c10;
+      white-space: nowrap;
+    }
+
+    footer {
+      background: #140d08;
+      color: #fff;
+      padding: 55px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 35px;
+    }
+
+    footer h3,
+    footer h4 {
+      margin-bottom: 18px;
+    }
+
+    footer p,
+    footer a {
+      color: #d7c0a9;
+      text-decoration: none;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 10px;
+    }
+
+    .newsletter {
+      display: flex;
+      margin-top: 14px;
+    }
+
+    .newsletter input {
+      flex: 1;
+      border: none;
+      padding: 13px;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+    }
+
+    .newsletter button {
+      border: none;
+      background: #b66a22;
+      color: #fff;
+      padding: 13px 16px;
+      font-weight: 800;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #3a281b;
+      margin-top: 35px;
+      padding-top: 20px;
+      text-align: center;
+      color: #bba58e;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        padding: 42px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .category-grid,
+      .product-grid,
+      .about,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .offer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">Nutri<span>Dry</span></a>
+
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Dry Fruits</a></li>
+      <li><a href="#">Gift Boxes</a></li>
+      <li><a href="#">Offers</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="icons">
+      <button>🔍</button>
+      <button>♡</button>
+      <button>🛒</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span>PREMIUM DRY FRUITS STORE</span>
+    <h1>Fresh, healthy and premium dry fruits.</h1>
+    <p>
+      Shop high-quality almonds, cashews, walnuts, dates, pistachios,
+      raisins and healthy gift boxes delivered fresh to your doorstep.
+    </p>
+    <a href="#" class="btn">Shop Now</a>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <span>SHOP BY CATEGORY</span>
+      <h2>Healthy Categories</h2>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=700&q=80">
+        <h3>Almonds</h3>
+        <p>Protein rich daily nutrition</p>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=700&q=80">
+        <h3>Cashews</h3>
+        <p>Crunchy premium quality</p>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1606923829579-0cb981a83e2e?auto=format&fit=crop&w=700&q=80">
+        <h3>Dates</h3>
+        <p>Natural sweetness and energy</p>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=700&q=80">
+        <h3>Gift Boxes</h3>
+        <p>Perfect festive gifting</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <span>BEST SELLERS</span>
+      <h2>Popular Dry Fruits</h2>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <span class="badge">BESTSELLER</span>
+        <img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=900&q=80">
+        <div class="product-info">
+          <h3>Premium California Almonds</h3>
+          <p>Fresh, crunchy and nutrient-rich almonds.</p>
+          <div class="price-row">
+            <span class="price">$12.99</span>
+            <button class="cart-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge">NEW</span>
+        <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=900&q=80">
+        <div class="product-info">
+          <h3>Whole Premium Cashews</h3>
+          <p>Rich taste, smooth texture and fresh quality.</p>
+          <div class="price-row">
+            <span class="price">$14.99</span>
+            <button class="cart-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge">HOT</span>
+        <img src="https://images.unsplash.com/photo-1606923829579-0cb981a83e2e?auto=format&fit=crop&w=900&q=80">
+        <div class="product-info">
+          <h3>Medjool Dates</h3>
+          <p>Soft, sweet and naturally energy boosting.</p>
+          <div class="price-row">
+            <span class="price">$10.99</span>
+            <button class="cart-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="badge">SALE</span>
+        <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=900&q=80">
+        <div class="product-info">
+          <h3>Luxury Dry Fruit Gift Box</h3>
+          <p>Perfect gifting pack for festivals and events.</p>
+          <div class="price-row">
+            <span class="price">$29.99</span>
+            <button class="cart-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80">
+
+    <div>
+      <h2>Healthy snacking made premium.</h2>
+      <p>
+        We source premium quality dry fruits and nuts, carefully packed
+        to preserve freshness, taste, nutrition and natural goodness.
+      </p>
+
+      <ul class="check-list">
+        <li>Premium quality handpicked dry fruits</li>
+        <li>Fresh packing and hygienic processing</li>
+        <li>Healthy snacks for daily nutrition</li>
+        <li>Luxury gift boxes for festivals and corporate gifting</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div>
+      <h2>Flat 25% Off Gift Boxes</h2>
+      <p>Order premium dry fruit gift packs for festivals, weddings, and corporate gifting.</p>
+    </div>
+
+    <a href="#" class="btn">Shop Offers</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+
+    <div>
+      <h3>NutriDry</h3>
+      <p>
+        Premium dry fruits store offering almonds, cashews, walnuts,
+        dates, raisins, pistachios and festive gift boxes.
+      </p>
+    </div>
+
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Almonds</a></li>
+        <li><a href="#">Cashews</a></li>
+        <li><a href="#">Walnuts</a></li>
+        <li><a href="#">Dates</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Newsletter</h4>
+      <p>Get offers and healthy snacking tips.</p>
+
+      <form class="newsletter">
+        <input type="email" placeholder="Enter email">
+        <button>Join</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    © 2026 NutriDry. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
